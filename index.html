@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CareerRise 2027</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">CR</div>
+            <div>
+                <h2>CareerRise</h2>
+                <span>MISSION 2027</span>
+            </div>
+        </div>
+
+        <p class="menu-title">OVERVIEW</p>
+
+        <nav class="navigation">
+
+            <button class="nav-link active" data-page="dashboard">
+                🏠 Dashboard
+            </button>
+
+            <button class="nav-link" data-page="planner">
+                📅 Daily Planner
+            </button>
+
+            <button class="nav-link" data-page="roadmap">
+                🗺️ Monthly Roadmap
+            </button>
+
+            <p class="menu-title">PREPARATION</p>
+
+            <button class="nav-link" data-page="it">
+                💻 IT Preparation
+            </button>
+
+            <button class="nav-link" data-page="banking">
+                🏦 Banking Preparation
+            </button>
+
+            <button class="nav-link" data-page="resources">
+                📚 Learning Resources
+            </button>
+
+            <button class="nav-link" data-page="skills">
+                🎯 Skill Tracker
+            </button>
+
+            <button class="nav-link" data-page="practice">
+                🧠 Practice Zone
+            </button>
+
+            <button class="nav-link" data-page="tests">
+                📝 Mock Tests
+            </button>
+
+            <button class="nav-link" data-page="revision">
+                🔄 Revision Tracker
+            </button>
+
+            <p class="menu-title">CAREER</p>
+
+            <button class="nav-link" data-page="projects">
+                🚀 Project Tracker
+            </button>
+
+            <button class="nav-link" data-page="resume">
+                📄 Resume
+            </button>
+
+            <button class="nav-link" data-page="interview">
+                🎤 Interview Preparation
+            </button>
+
+            <button class="nav-link" data-page="jobs">
+                💼 Job Applications
+            </button>
+
+            <p class="menu-title">PERSONAL</p>
+
+            <button class="nav-link" data-page="notes">
+                📒 My Notes
+            </button>
+
+            <button class="nav-link" data-page="calendar">
+                🗓️ Study Calendar
+            </button>
+
+            <button class="nav-link" data-page="reports">
+                📊 Performance Reports
+            </button>
+
+            <button class="nav-link" data-page="achievements">
+                🏆 Achievements
+            </button>
+
+            <button class="nav-link" data-page="settings">
+                ⚙️ Settings
+            </button>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <strong>Mission 2027</strong>
+            <p>Strong skills. Strong confidence.</p>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+        <!-- Topbar -->
+
+        <header class="topbar">
+
+            <div class="header-left">
+
+                <button
+                    id="menu-toggle"
+                    class="icon-button"
+                    aria-label="Toggle sidebar"
+                    aria-expanded="false"
+                >
+                    ☰
+                </button>
+
+                <div>
+                    <h2 id="page-title">Dashboard</h2>
+                    <p id="current-date"></p>
+                </div>
+
+            </div>
+
+            <div class="header-right">
+
+                <button
+                    id="theme-toggle"
+                    class="icon-button"
+                    aria-label="Toggle dark mode"
+                >
+                    🌙
+                </button>
+
+                <div class="avatar">D</div>
+
+            </div>
+
+        </header>
+
+        <!-- Dynamic Page Content -->
+
+        <section id="page-content">
+
+            <!-- Welcome Banner -->
+
+            <div class="welcome-banner">
+
+                <div>
+
+                    <span class="mission-badge">
+                        MISSION 2027
+                    </span>
+
+                    <h1>Welcome back, Deekshi! 👋</h1>
+
+                    <p>
+                        Every step brings you closer to your first job.
+                    </p>
+
+                    <button
+                        class="primary-button"
+                        data-open="planner"
+                    >
+                        View Today's Plan →
+                    </button>
+
+                </div>
+
+                <div class="banner-icon">🚀</div>
+
+            </div>
+
+            <!-- Dashboard Statistics -->
+
+            <div class="stats-grid">
+
+                <!-- Preparation Day -->
+
+                <article class="stat-card">
+
+                    <span class="stat-icon">📅</span>
+
+                    <p>Preparation Day</p>
+
+                    <h2 id="preparation-day">—</h2>
+
+                    <small>Mission 2027</small>
+
+                </article>
+
+                <!-- Today's Progress -->
+
+                <article class="stat-card">
+
+                    <span class="stat-icon">🎯</span>
+
+                    <p>Today's Progress</p>
+
+                    <h2 id="dashboard-daily-progress">0%</h2>
+
+                    <small>
+                        Tasks:
+                        <span id="dashboard-tasks">0/0</span>
+                    </small>
+
+                </article>
+
+                <!-- Target Countdown -->
+
+                <article class="stat-card">
+
+                    <span class="stat-icon">⏳</span>
+
+                    <p>Days Until Target</p>
+
+                    <h2 id="days-remaining">—</h2>
+
+                    <small>June 30, 2027</small>
+
+                </article>
+
+                <!-- Study Streak -->
+
+                <article class="stat-card">
+
+                    <span class="stat-icon">🔥</span>
+
+                    <p>Study Streak</p>
+
+                    <h2 id="dashboard-streak">0 Days</h2>
+
+                    <small>Build your consistency</small>
+
+                </article>
+
+            </div>
+            <!-- Overall Skill Mastery -->
+
+<h2 class="section-title">
+    Overall Skill Mastery
+</h2>
+
+<div class="stats-grid">
+
+    <article class="stat-card">
+        <span class="stat-icon">🎯</span>
+        <p>Overall Mastery</p>
+        <h2 id="syllabus-overall-progress">0%</h2>
+        <small>IT 70% + Banking 30%</small>
+    </article>
+
+    <article class="stat-card">
+        <span class="stat-icon">💻</span>
+        <p>IT Syllabus Mastery</p>
+        <h2 id="syllabus-it-progress">0%</h2>
+    </article>
+
+    <article class="stat-card">
+        <span class="stat-icon">🏦</span>
+        <p>Banking Syllabus Mastery</p>
+        <h2 id="syllabus-banking-progress">0%</h2>
+    </article>
+
+    <article class="stat-card">
+        <span class="stat-icon">🏆</span>
+        <p>Topics Mastered</p>
+        <h2 id="syllabus-mastered-topics">0/0</h2>
+    </article>
+
+</div>
+
+            <!-- Preparation Overview -->
+
+            <h2 class="section-title">
+                Preparation Overview
+            </h2>
+
+            <div class="preparation-grid">
+
+                <!-- IT Preparation -->
+
+                <article class="panel">
+
+                    <div class="panel-heading">
+
+                        <h3>💻 IT Preparation</h3>
+
+                        <span class="tag">
+                            Primary Goal
+                        </span>
+
+                    </div>
+
+                    <h2 id="dashboard-it-progress">0%</h2>
+
+                    <div class="progress-track">
+
+                        <div
+                            id="dashboard-it-bar"
+                            class="progress-fill"
+                            style="width: 0%"
+                        ></div>
+
+                    </div>
+
+                    <small>
+                        Today's IT task completion
+                    </small>
+
+                    <p>
+                        Python, DSA, SQL, Full Stack Development
+                        and Interviews.
+                    </p>
+
+                    <button
+                        class="secondary-button"
+                        data-open="it"
+                    >
+                        Explore IT Preparation →
+                    </button>
+
+                </article>
+
+                <!-- Banking Preparation -->
+
+                <article class="panel">
+
+                    <div class="panel-heading">
+
+                        <h3>🏦 Banking Preparation</h3>
+
+                        <span class="tag green">
+                            Backup Goal
+                        </span>
+
+                    </div>
+
+                    <h2 id="dashboard-banking-progress">0%</h2>
+
+                    <div class="progress-track">
+
+                        <div
+                            id="dashboard-banking-bar"
+                            class="progress-fill banking-fill"
+                            style="width: 0%"
+                        ></div>
+
+                    </div>
+
+                    <small>
+                        Today's Banking task completion
+                    </small>
+
+                    <p>
+                        Quantitative Aptitude, Reasoning,
+                        English and Banking Awareness.
+                    </p>
+
+                    <button
+                        class="secondary-button"
+                        data-open="banking"
+                    >
+                        Explore Banking Preparation →
+                    </button>
+
+                </article>
+
+            </div>
+
+            <!-- Standard Study Schedule -->
+
+            <h2 class="section-title">
+                Regular Study Schedule
+            </h2>
+
+            <div class="schedule-grid">
+
+                <!-- Morning Session -->
+
+                <article class="panel schedule-card">
+
+                    <span class="schedule-icon">☀️</span>
+
+                    <h3>Morning Session</h3>
+
+                    <strong>10:00 AM – 1:00 PM</strong>
+
+                    <p>
+                        Technical learning, Python,
+                        coding and DSA.
+                    </p>
+
+                    <span class="tag">
+                        IT Preparation
+                    </span>
+
+                </article>
+
+                <!-- Afternoon Session -->
+
+                <article class="panel schedule-card">
+
+                    <span class="schedule-icon">🌤️</span>
+
+                    <h3>Afternoon Session</h3>
+
+                    <strong>2:00 PM – 4:30 PM</strong>
+
+                    <p>
+                        CareerNest, technical skills
+                        and interviews.
+                    </p>
+
+                    <span class="tag">
+                        IT Preparation
+                    </span>
+
+                </article>
+
+                <!-- Night Session -->
+
+                <article class="panel schedule-card">
+
+                    <span class="schedule-icon">🌙</span>
+
+                    <h3>Night Session</h3>
+
+                    <strong>9:00 PM – 11:00 PM</strong>
+
+                    <p>
+                        Aptitude, reasoning, English
+                        and current affairs.
+                    </p>
+
+                    <span class="tag green">
+                        Banking Preparation
+                    </span>
+
+                </article>
+
+            </div>
+
+            <!-- Daily Study Targets -->
+
+            <h2 class="section-title">
+                Study Time & Targets
+            </h2>
+
+            <div class="stats-grid">
+
+                <!-- Actual Study Time -->
+
+                <article class="stat-card">
+
+                    <span class="stat-icon">⏱️</span>
+
+                    <p>Actual Study Time</p>
+
+                    <h2 id="dashboard-study-time">
+                        00:00:00
+                    </h2>
+
+                    <small>Regular target: 7 Hours</small>
+
+                </article>
+
+                <!-- IT Target -->
+
+                <article class="stat-card">
+
+                    <span class="stat-icon">💻</span>
+
+                    <p>IT Study Target</p>
+
+                    <h2>5 Hours</h2>
+
+                    <small>Regular study day</small>
+
+                </article>
+
+                <!-- Banking Target -->
+
+                <article class="stat-card">
+
+                    <span class="stat-icon">🏦</span>
+
+                    <p>Banking Study Target</p>
+
+                    <h2>2 Hours</h2>
+
+                    <small>Regular study day</small>
+
+                </article>
+
+                <!-- Break Time -->
+
+                <article class="stat-card">
+
+                    <span class="stat-icon">☕</span>
+
+                    <p>Break Time</p>
+
+                    <h2>30 Min</h2>
+
+                    <small>Regular study day</small>
+
+                </article>
+
+            </div>
+
+            <!-- Quick Actions -->
+
+            <h2 class="section-title">
+                Quick Actions
+            </h2>
+
+            <div class="schedule-grid">
+
+                <article class="panel">
+
+                    <h3>📅 Daily Study Planner</h3>
+
+                    <p>
+                        View today's tasks, track completion
+                        and record your study sessions.
+                    </p>
+
+                    <button
+                        class="secondary-button"
+                        data-open="planner"
+                    >
+                        Open Daily Planner →
+                    </button>
+
+                </article>
+
+                <article class="panel">
+
+                    <h3>📚 Continue Learning</h3>
+
+                    <p>
+                        Access your selected learning
+                        resources and courses.
+                    </p>
+
+                    <button
+                        class="secondary-button"
+                        data-open="resources"
+                    >
+                        Learning Resources →
+                    </button>
+
+                </article>
+
+                <article class="panel">
+
+                    <h3>🚀 CareerNest</h3>
+
+                    <p>
+                        Track your portfolio project
+                        and development milestones.
+                    </p>
+
+                    <button
+                        class="secondary-button"
+                        data-open="projects"
+                    >
+                        Project Tracker →
+                    </button>
+
+                </article>
+
+            </div>
+
+            <!-- Motivation Card -->
+
+            <div class="motivation-card">
+
+                <h3>✨ Remember Your Goal</h3>
+
+                <p>
+                    I am becoming more skilled, confident
+                    and disciplined every day.
+                    I am working towards my first job in 2027.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+
+        <footer class="main-footer">
+
+            CareerRise 2027 · Learn. Practice.
+            Improve. Get Hired.
+
+        </footer>
+
+    </main>
+
+   <!-- JavaScript Files -->
+<script src="storage.js"></script>
+<script src="data.js"></script>
+<script src="planner.js"></script>
+<script src="syllabus.js"></script>
+<script src="resources.js"></script>
+<script src="skills.js"></script>
+<script src="practice.js"></script>
+<script src="tests.js"></script>
+<script src="roadmap.js"></script>
+<script src="revision.js"></script>
+<script src="projects.js"></script>
+<script src="resume.js"></script>
+<script src="interview.js"></script>
+<script src="jobs.js"></script>
+<script src="notes.js"></script>
+<script src="calendar.js"></script>
+<script src="reports.js"></script>
+<script src="achievements.js"></script>
+<script src="settings.js"></script>
+<script src="dashboard.js"></script>
+<script src="diagnostics.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
