@@ -110,9 +110,16 @@ document.addEventListener("DOMContentLoaded", function () {
             careerData.user.startDate + "T00:00:00Z"
         );
 
-        const targetDate = new Date(
-            careerData.user.targetDate + "T00:00:00Z"
-        );
+        const prefs = appSettings.loadSettings();
+        const target = safeStorage.isDate(prefs.targetDate) ? prefs.targetDate : careerData.user.targetDate;
+        const targetDate = new Date(target + "T00:00:00Z");
+        const sunday = today.getUTCDay() === 0;
+        const setText = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
+        setText("dashboard-greeting", "Welcome back, " + (prefs.name || "Deekshi") + "! 👋");
+        setText("dashboard-target-date", targetDate.toLocaleDateString("en-IN", {dateStyle:"long",timeZone:"UTC"}));
+        setText("dashboard-it-target", (sunday ? 1 : Number(prefs.itHours) || 0) + " Hours");
+        setText("dashboard-bank-target", (sunday ? 1 : Number(prefs.bankingHours) || 0) + " Hours");
+        setText("dashboard-study-target", "Today's target: " + (sunday ? 2 : (Number(prefs.itHours)||0)+(Number(prefs.bankingHours)||0)) + " Hours");
 
         const oneDay = 86400000;
 

@@ -340,7 +340,7 @@ function loadTopics() {
 
     // ADD TOPIC
 
-    function addTopic(data) {
+    function addTopic(data, quiet = false) {
 
         const duplicate = topics.some(topic =>
 
@@ -356,7 +356,7 @@ function loadTopics() {
 
         if (duplicate) {
 
-            alert("This topic is already in your revision tracker.");
+            if (!quiet) alert("This topic is already in your revision tracker.");
 
             return false;
 
@@ -364,7 +364,7 @@ function loadTopics() {
 
         const topic = {
 
-            id: crypto.randomUUID(),
+            id: safeStorage.generateId(),
 
             category: data.category,
 
@@ -1841,7 +1841,7 @@ Start with the first question.`;
 
         render,
 
-        getStats
+        getStats, addTopic
 
     };
 

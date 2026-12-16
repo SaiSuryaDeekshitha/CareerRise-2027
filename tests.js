@@ -968,7 +968,7 @@ Start the assessment with Question 1.`;
 
             ...record,
 
-            id: crypto.randomUUID(),
+            id: safeStorage.generateId(),
 
             createdAt: new Date().toISOString()
 
@@ -1576,6 +1576,7 @@ Start the assessment with Question 1.`;
         renderHistory(container);
 
         bindEvents(container);
+        if(typeof topicAssessments!=="undefined") topicAssessments.mount(container);
 
         updateLiveScore(container);
 
@@ -1697,7 +1698,14 @@ Start the assessment with Question 1.`;
 
         getStats,
 
-        calculateScore
+        calculateScore,
+        recordImported(record) {
+            if (records.some(r=>r.id===record.id)) return true;
+            if (!isValidTestRecord(record)) return false;
+            records.push(record);
+            if (!saveRecords()) { records.pop(); return false; }
+            return true;
+        }
 
     };
 

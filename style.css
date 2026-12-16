@@ -3286,3 +3286,23 @@ textarea {
         scroll-behavior: auto !important;
     }
 }
+/* V2 study and assessment controls */
+.cr-dialog{width:min(600px,calc(100% - 32px));max-height:90vh;overflow:auto;border:1px solid #c7c4da;border-radius:16px;padding:24px;background:#fff;color:#20203a}
+body.dark .cr-dialog{background:#202237;color:#f2f2ff;border-color:#62657a}
+.cr-dialog::backdrop{background:rgba(10,10,30,.6)}
+.cr-form,.cr-form-grid{display:grid;gap:12px}
+.cr-form-grid{grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}
+.cr-form label,.cr-form-grid label{display:grid;gap:6px;font-weight:600}
+.cr-form input,.cr-form select,.cr-form-grid select,.cr-form-grid input,.cr-assessment textarea,.cr-task-actions select{font:inherit;padding:10px;border:1px solid #9ba3bb;border-radius:8px;background:transparent;color:inherit;width:100%;min-width:0}
+body.dark .cr-form select option,body.dark .cr-form-grid select option,body.dark .cr-task-actions select option{background:#252842;color:#fff}
+.cr-assessment{margin:16px 0;display:grid;gap:12px}
+.cr-question{border:1px solid #a2a4b8;border-radius:10px;padding:14px;margin:12px 0;min-width:0}
+.cr-question label{display:block;padding:7px}
+.cr-question legend{font-weight:600;overflow-wrap:anywhere}
+.cr-log{margin:14px 0}
+.cr-log-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #9292a844;overflow-wrap:anywhere}
+.cr-task-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:100%}
+.cr-task-actions select{width:auto}
+.cr-task-actions button{font-size:.82rem;padding:8px}
+.cr-task-actions button:focus-visible,.cr-assessment button:focus-visible,.cr-dialog button:focus-visible{outline:3px solid #8265ff;outline-offset:3px}
+@media(max-width:720px){.planner-task{flex-wrap:wrap}.cr-task-actions{width:100%}.cr-log-row{flex-wrap:wrap}.cr-dialog{padding:16px}.cr-assessment{padding:12px}}

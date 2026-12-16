@@ -20,7 +20,7 @@ const projectTracker = (() => {
 
         return {
 
-            id: crypto.randomUUID(),
+            id: safeStorage.generateId(),
 
             title: data.title || "",
 

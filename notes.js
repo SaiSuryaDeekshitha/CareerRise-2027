@@ -292,7 +292,7 @@ note.favorite = !note.favorite;
                 Object.assign(editing, record);
             } else {
                 notes.push({
-                    id: crypto.randomUUID(),
+                    id: safeStorage.generateId(),
                     favorite: false,
                     createdAt: new Date().toISOString(),
                     ...record

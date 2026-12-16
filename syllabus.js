@@ -608,6 +608,7 @@ const syllabusTracker = (() => {
 
         "Not Started",
         "Learning",
+        "Learning Completed",
         "Practicing",
         "Revision Required",
         "Assessment Pending",
@@ -711,12 +712,38 @@ const syllabusTracker = (() => {
     }
 
     function getRecord(key) {
+        const raw = progress[key];
+        if (!raw || !statuses.includes(raw.status)) return {status: "Not Started", criteria: []};
+        return {...raw, criteria: Array.isArray(raw.criteria) ? [...new Set(raw.criteria.filter(n => Number.isInteger(n) && n >= 0 && n < 7))] : []};
+    }
 
-        return progress[key] || {
-            status: "Not Started",
-            criteria: []
-        };
+    function catalog(category) {
+        return getSyllabus(category).flatMap(subject => subject.topics.map((name, index) => ({
+            key: getTopicKey(category, subject.id, index), subject: subject.name, name, category,
+            status: getStatus(getTopicKey(category, subject.id, index))
+        })));
+    }
 
+    function markLearning(key, date) {
+        const item = [...catalog("it"), ...catalog("banking")].find(t => t.key === key);
+        if (!item || !safeStorage.isDate(date)) return false;
+        const record = getRecord(key);
+        const status = ["Not Started", "Learning"].includes(record.status) ? "Learning Completed" : record.status;
+        progress[key] = {...record, status, learningCompleted:true, learnedAt:record.learnedAt||date, updatedAt: new Date().toISOString()};
+        if (!saveProgress()) return false;
+        revisionTracker.addTopic({category: item.category, subject:item.subject, name:item.name, learnedDate: date, priority:"Medium"}, true);
+        return true;
+    }
+
+    function recordAssessment(category, topic, percentage) {
+        const matches=catalog(category).filter(t=>t.name===topic);
+        if(matches.length!==1 || !Number.isFinite(percentage))return false;
+        const key=matches[0].key, record=getRecord(key);
+        const criteria = new Set(record.criteria);
+        // A failed retest does not silently remove an earlier successful mastery.
+        if(percentage>=80)criteria.add(4);
+        progress[key]={...record,criteria:[...criteria],lastAssessment:percentage,updatedAt:new Date().toISOString()};
+        return saveProgress();
     }
 
     function getStatus(key) {
@@ -782,6 +809,7 @@ const syllabusTracker = (() => {
                 total: it.total + banking.total,
                 mastered: it.mastered + banking.mastered,
                 started: it.started + banking.started,
+                learningCompleted: it.learningCompleted+banking.learningCompleted,
                 pending: it.pending + banking.pending,
 
                 percentage: Math.round(
@@ -799,6 +827,7 @@ const syllabusTracker = (() => {
         let total = 0;
         let mastered = 0;
         let started = 0;
+        let learningCompleted = 0;
 
         syllabus.forEach(subject => {
 
@@ -810,6 +839,7 @@ const syllabusTracker = (() => {
             total += stats.total;
             mastered += stats.mastered;
             started += stats.started;
+            learningCompleted += subject.topics.filter((_,i)=>(getRecord(getTopicKey(category,subject.id,i)).learningCompleted === true || ["Learning Completed","Mastered"].includes(getStatus(getTopicKey(category,subject.id,i))))).length;
 
         });
 
@@ -819,6 +849,7 @@ const syllabusTracker = (() => {
             mastered,
             started,
             pending: total - mastered,
+            learningCompleted,
 
             percentage: total
                 ? Math.round(mastered / total * 100)
@@ -843,7 +874,7 @@ const syllabusTracker = (() => {
                     (${record.criteria.length}/7)
                 </summary>
 
-                ${masteryCriteria.map((criterion, index) => `
+                ${(key.startsWith("banking-") ? ["Concept understood","Notes completed","Independent questions practiced","Timed questions practiced","Assessment score at least 80%","Exam questions practiced","Revision completed"] : masteryCriteria).map((criterion, index) => `
 
                     <label class="mastery-item">
 
@@ -929,6 +960,8 @@ const syllabusTracker = (() => {
 
                 </div>
 
+                <button class="secondary-button" data-learned="${escapeHTML(key)}" ${getRecord(key).learningCompleted || ["Learning Completed","Mastered"].includes(status)?"disabled":""}>${getRecord(key).learningCompleted || ["Learning Completed","Mastered"].includes(status)?"✓ Learning Completed":"Mark Learning Complete"}</button>
+                ${Number.isFinite(getRecord(key).lastAssessment)?`<small>Last recorded topic assessment: ${getRecord(key).lastAssessment}%</small>`:""}
                 ${renderMasteryChecklist(key)}
 
             </div>
@@ -1072,6 +1105,8 @@ const syllabusTracker = (() => {
 
         const isBanking = category === "banking";
 
+        const recent=dailyPlanner.allSessions().filter(s=>s.category===(isBanking?"Banking":"IT")&&s.topicKey&&getStatus(s.topicKey)!=="Mastered").at(-1);
+        const nextTopic=catalog(category).find(t=>t.key===recent?.topicKey)||catalog(category).find(t=>t.status!=="Mastered");
         const subjectCards = syllabus.map(subject =>
 
             renderSubject(category, subject)
@@ -1144,13 +1179,14 @@ const syllabusTracker = (() => {
                 </div>
 
                 <p>
-                    ${stats.started} topics started ·
+                    ${stats.learningCompleted} learning completed · ${stats.started} topics started ·
                     ${stats.mastered} mastered ·
                     ${stats.pending} not yet mastered
                 </p>
 
             </div>
 
+            ${nextTopic ? `<div class="panel cr-log"><h3>Continue learning</h3><p>${escapeHTML(nextTopic.subject)} · ${escapeHTML(nextTopic.name)}</p><button class="secondary-button" id="cr-continue-learning" data-continue-key="${escapeHTML(nextTopic.key)}">Open topic</button></div>` : ""}
             ${isBanking ? `
 
                 <div class="panel exam-info">
@@ -1251,6 +1287,21 @@ const syllabusTracker = (() => {
     // =====================================
 
     function bindEvents(container) {
+        const next=container.querySelector("#cr-continue-learning");
+        if(next)next.onclick=()=>{
+            const selected=catalog(currentCategory).find(x=>x.key===next.dataset.continueKey);
+            if(!selected)return;
+            searchText=selected.name.toLowerCase();selectedStatus="All";
+            const subject=getSyllabus(currentCategory).find(s=>s.name===selected.subject);
+            if(subject)expandedSubjects.add(currentCategory+"-"+subject.id);
+            render(container,currentCategory);
+            const row=[...container.querySelectorAll("[data-topic]")].find(el=>el.dataset.topic===selected.key);
+            if(row){const details=row.closest("details.syllabus-subject")||row.closest("[data-subject]");if(details)details.open=true;row.scrollIntoView({block:"center"});row.focus();}
+        };
+        container.querySelectorAll("[data-learned]").forEach(button => button.onclick = () => {
+            const date = new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+            if (markLearning(button.dataset.learned, date)) render(container, currentCategory);
+        });
 
         container.querySelectorAll("[data-subject]")
             .forEach(details => {
@@ -1298,6 +1349,12 @@ const syllabusTracker = (() => {
 
                     }
 
+                    if (select.value === "Learning Completed") {
+                        const date = new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+                        markLearning(key, date);
+                        render(container, currentCategory);
+                        return;
+                    }
                     progress[key] = {
 
                         ...record,
@@ -1427,10 +1484,7 @@ const syllabusTracker = (() => {
 
         const banking = getStats("banking");
 
-        const overall = Math.round(
-            it.percentage * 0.7 +
-            banking.percentage * 0.3
-        );
+        const overall = getStats("all").percentage;
 
         const values = {
 
@@ -1467,7 +1521,7 @@ const syllabusTracker = (() => {
 
         getStats,
 
-        updateDashboard
+        updateDashboard, catalog, markLearning, recordAssessment
 
     };
 

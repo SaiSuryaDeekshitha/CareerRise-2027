@@ -551,7 +551,7 @@ function loadCourses() {
 
         courses.push({
 
-            id: "custom-" + crypto.randomUUID(),
+            id: "custom-" + safeStorage.generateId(),
             category: type,
             subject: subject.trim(),
             channel: channel.trim(),

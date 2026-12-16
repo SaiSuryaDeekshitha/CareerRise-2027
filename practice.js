@@ -1111,7 +1111,7 @@ Start with question 1.`;
 
         const record = {
 
-            id: crypto.randomUUID(),
+            id: safeStorage.generateId(),
 
             date: value("practice-date"),
 

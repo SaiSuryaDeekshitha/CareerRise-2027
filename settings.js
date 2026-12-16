@@ -14,7 +14,7 @@ const appSettings = (() => {
         try {
             return {
                 ...defaults,
-                ...JSON.parse(localStorage.getItem(KEY))
+                ...safeStorage.loadObject(KEY, {})
             };
         } catch {
             return { ...defaults };
@@ -58,6 +58,7 @@ const appSettings = (() => {
         "interview",
         "settings"
     ].map(name => `careerrise-${name}-v1`));
+    objectKeys.add("careerrise-assessments-v2");
 
     const isObject = value =>
         value !== null &&
@@ -138,7 +139,7 @@ const appSettings = (() => {
             !isObject(backup) ||
             backup.application !== "CareerRise 2027" ||
             backup.version !== 1 ||
-            !isObject(backup.data)
+            !isObject(backup.data) || Object.keys(backup.data).length === 0
         ) {
             throw new Error(
                 "Invalid CareerRise backup format."
@@ -214,6 +215,8 @@ const appSettings = (() => {
     async function restoreBackup(file) {
 
         if (!file) return;
+        if(dailyPlanner.hasTimer()){alert("Stop the study timer before restoring.");return;}
+        if(safeStorage.loadObject("cr-cloud-meta-v2",{}).enabled){alert("Sign out before restoring a backup. Re-enable sync only after checking the restored progress.");return;}
 
         let backup;
         let previous;
@@ -327,6 +330,8 @@ const appSettings = (() => {
     // ==========================================
 
     function resetData() {
+        if(dailyPlanner.hasTimer()){alert("Stop the study timer before resetting.");return;}
+        if(safeStorage.loadObject("cr-cloud-meta-v2",{}).uid){alert("This browser is bound to a cloud account. Use a fresh browser profile for a clean local copy to avoid deleting synced progress.");return;}
 
         if (!confirm(
             "This will permanently remove all " +
@@ -449,8 +454,7 @@ const appSettings = (() => {
 
                     <p class="final-muted">
                         Study preferences are saved here.
-                        Existing planner schedules are not
-                        automatically changed.
+                        Targets apply to the dashboard and planner; existing task durations are not rewritten. Sundays remain a two-hour review day.
                     </p>
 
                     <button
@@ -539,7 +543,7 @@ const appSettings = (() => {
 
                 <h3>ℹ️ About CareerRise 2027</h3>
 
-                <p>Version: 1.0</p>
+                <p>Version: 2.0</p>
 
                 <p>
                     Technology: HTML, CSS, JavaScript
@@ -583,6 +587,7 @@ const appSettings = (() => {
         // SAVE PREFERENCES
         // ======================================
 
+        if(typeof cloudSync!=="undefined")cloudSync.mount(container);
         container.querySelector(
             "#settings-form"
         ).onsubmit = event => {
@@ -644,10 +649,9 @@ const appSettings = (() => {
                 theme
             );
 
-            document.body.classList.toggle(
-                "dark",
-                theme === "dark"
-            );
+            document.body.classList.toggle("dark", theme === "dark");
+            const button = document.getElementById("theme-toggle");
+            if (button) { button.textContent = theme === "dark" ? "☀️" : "🌙"; button.setAttribute("aria-label", theme === "dark" ? "Switch to light mode" : "Switch to dark mode"); }
         }
 
         container.querySelector(
@@ -698,7 +702,7 @@ const appSettings = (() => {
     return {
         render,
         loadSettings,
-        exportBackup
+        exportBackup, validateBackup, snapshot
     };
 
 })();

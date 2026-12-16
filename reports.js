@@ -192,6 +192,7 @@ const performanceReports = (() => {
                     <p>
                         Target Minutes:
                         ${display(stats.planner.targetMinutes)}
+                    </p><p>Planned minutes: ${display(stats.planner.plannedMinutes)}</p><p>IT actual: ${formatDuration(stats.planner.itSeconds)} · Banking actual: ${formatDuration(stats.planner.bankingSeconds)}
                     </p>
 
                     <p>
@@ -244,12 +245,12 @@ const performanceReports = (() => {
 
                     ${progressRow(
                         "Practice Accuracy",
-                        stats.practice.accuracy
+                        stats.practice.sessions ? stats.practice.accuracy : null
                     )}
 
                     ${progressRow(
                         "Average Mock Test Score",
-                        stats.tests.average
+                        stats.tests.totalTests ? stats.tests.average : null
                     )}
 
                 </article>
@@ -317,17 +318,17 @@ const performanceReports = (() => {
 
                     <p>
                         Average Score:
-                        ${display(stats.tests.average, "%")}
+                        ${display(stats.tests.totalTests ? stats.tests.average : null, "%")}
                     </p>
 
                     <p>
                         Best Score:
-                        ${display(stats.tests.best, "%")}
+                        ${display(stats.tests.totalTests ? stats.tests.best : null, "%")}
                     </p>
 
                     <p>
                         Accuracy:
-                        ${display(stats.tests.accuracy, "%")}
+                        ${display(stats.tests.totalTests ? stats.tests.accuracy : null, "%")}
                     </p>
 
                 </article>

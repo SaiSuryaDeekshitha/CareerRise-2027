@@ -657,7 +657,7 @@ function loadApplications() {
 
             applications.push({
 
-                id: crypto.randomUUID(),
+                id: safeStorage.generateId(),
 
                 ...data,
 

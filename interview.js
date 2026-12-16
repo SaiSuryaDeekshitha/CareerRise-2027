@@ -1191,7 +1191,7 @@ Start the interview now.`;
 
         data.sessions.push({
 
-            id: crypto.randomUUID(),
+            id: safeStorage.generateId(),
 
             title,
 

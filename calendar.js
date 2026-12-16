@@ -338,7 +338,7 @@ function read(key, fallback = []) {
             const type = container.querySelector("#calendar-type").value;
 
            const newEvent = {
-    id: crypto.randomUUID(),
+    id: safeStorage.generateId(),
     title,
     date,
     type
